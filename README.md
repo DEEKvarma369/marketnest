@@ -1,16 +1,101 @@
-# React + Vite
+# MarketNest – Full Stack Marketplace
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+MarketNest is a full-stack marketplace application where:
 
-Currently, two official plugins are available:
+- **Brands (Sellers)** can add, edit, and manage products
+- **Users (Buyers)** can browse products and manage their cart
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Authentication
+- Signup & Login using Supabase Auth
+- Role-based access:
+  - User (Buyer)
+  - Brand (Seller)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Buyer Features
+- View all products
+- Product detail page
+- Add to cart
+- Increase / decrease quantity
+- Remove items from cart
+
+---
+
+### Brand Features
+- Add new products
+- View own products
+- Edit products
+- Delete products
+
+---
+
+## Tech Stack
+
+Frontend:
+- React (Vite)
+- React Router
+
+Backend:
+- Supabase
+  - Authentication
+  - PostgreSQL Database
+
+---
+
+## Database Tables
+
+### profiles
+- id (uuid)
+- name (text)
+- role (user / brand)
+
+### products
+- id
+- name
+- price
+- description
+- image_url
+- brand_id
+
+### cart
+- id
+- user_id
+- product_id
+- quantity
+
+---
+
+## Project Structure
+
+src/
+├── Login.jsx
+├── Signup.jsx
+├── UserDashboard.jsx
+├── BrandDashboard.jsx
+├── CartPage.jsx
+├── ProductDetail.jsx
+├── ProtectedRoute.jsx
+└── supabase.js
+
+## Setup Instructions
+
+Clone the repository:
+
+git clone https://github.com/DEEKarma369/marketnest.git
+
+Install dependencies:
+
+npm install
+
+Run the project:
+
+npm run dev
+
+## Author
+
+Deekshitha Vegesana
